@@ -1,0 +1,195 @@
+{
+ "lesen": [
+  {
+   "texte": "Ich heiße Anna. Ich komme aus Berlin. Ich bin 20 Jahre alt und ich wohne in Hamburg.",
+   "question": "Où habite Anna ?",
+   "choix": [
+    "à Berlin",
+    "à Hambourg",
+    "à Vienne"
+   ],
+   "reponse": 1,
+   "expl": "Elle vient de Berlin (komme aus) mais habite à Hambourg (wohne in)."
+  },
+  {
+   "texte": "Das ist Tom. Er trinkt Kaffee und isst ein Brötchen.",
+   "question": "Que mange Tom ?",
+   "choix": [
+    "un gâteau",
+    "un petit pain",
+    "une pomme"
+   ],
+   "reponse": 1,
+   "expl": "Brötchen = petit pain."
+  },
+  {
+   "texte": "Mein Bruder heißt Paul. Er ist 12 Jahre alt. Er spielt gern Fußball.",
+   "question": "Que fait Paul volontiers ?",
+   "choix": [
+    "Il joue au football",
+    "Il lit",
+    "Il nage"
+   ],
+   "reponse": 0,
+   "expl": "spielt gern Fußball = aime jouer au football."
+  },
+  {
+   "texte": "Der Supermarkt ist von 8 bis 20 Uhr geöffnet. Sonntags ist er geschlossen.",
+   "question": "Quand le supermarché est-il fermé ?",
+   "choix": [
+    "le samedi",
+    "le dimanche",
+    "le lundi"
+   ],
+   "reponse": 1,
+   "expl": "Sonntags = le dimanche ; geschlossen = fermé."
+  },
+  {
+   "texte": "Lisa hat einen Hund. Der Hund heißt Max. Er ist klein und braun.",
+   "question": "Comment est le chien ?",
+   "choix": [
+    "grand et noir",
+    "petit et brun",
+    "petit et blanc"
+   ],
+   "reponse": 1,
+   "expl": "klein = petit ; braun = brun."
+  },
+  {
+   "texte": "Heute ist Montag. Ich gehe um 8 Uhr zur Arbeit. Um 17 Uhr bin ich zu Hause.",
+   "question": "À quelle heure est-on à la maison ?",
+   "choix": [
+    "à 8 h",
+    "à 17 h",
+    "à 18 h"
+   ],
+   "reponse": 1,
+   "expl": "um 17 Uhr = à 17 h."
+  }
+ ],
+ "horen": [
+  {
+   "audio": "Guten Morgen",
+   "question": "Quand dit-on cela ?",
+   "choix": [
+    "le matin",
+    "le soir",
+    "la nuit"
+   ],
+   "reponse": 0
+  },
+  {
+   "audio": "Wie heißt du?",
+   "question": "Que demande-t-on ?",
+   "choix": [
+    "Comment tu t’appelles ?",
+    "Où habites-tu ?",
+    "Quel âge as-tu ?"
+   ],
+   "reponse": 0
+  },
+  {
+   "audio": "Ich bin zwanzig Jahre alt",
+   "question": "Quel âge a la personne ?",
+   "choix": [
+    "12 ans",
+    "20 ans",
+    "30 ans"
+   ],
+   "reponse": 1
+  },
+  {
+   "audio": "Wo wohnst du?",
+   "question": "Que demande-t-on ?",
+   "choix": [
+    "Comment vas-tu ?",
+    "Où habites-tu ?",
+    "D’où viens-tu ?"
+   ],
+   "reponse": 1
+  },
+  {
+   "audio": "Ich komme aus Madagaskar",
+   "question": "D’où vient la personne ?",
+   "choix": [
+    "d’Allemagne",
+    "de Madagascar",
+    "de France"
+   ],
+   "reponse": 1
+  },
+  {
+   "audio": "Gute Nacht",
+   "question": "Que dit-on ?",
+   "choix": [
+    "Bonne nuit",
+    "Bonne journée",
+    "Bon appétit"
+   ],
+   "reponse": 0
+  }
+ ],
+ "schreiben": [
+  {
+   "consigne": "Présentez-vous en 3 phrases : nom, pays, âge.",
+   "modele": "Ich heiße Tiana. Ich komme aus Madagaskar. Ich bin 25 Jahre alt.",
+   "criteres": [
+    "Ich heiße… (nom)",
+    "Ich komme aus… (pays)",
+    "Ich bin … Jahre alt (âge)",
+    "Majuscule au début, point à la fin"
+   ]
+  },
+  {
+   "consigne": "Écrivez 3 phrases sur votre famille.",
+   "modele": "Das ist meine Mutter. Sie heißt Hery. Mein Vater ist Lehrer.",
+   "criteres": [
+    "Das ist mein / meine…",
+    "Un prénom",
+    "Un métier ou un âge"
+   ]
+  },
+  {
+   "consigne": "Écrivez un court message pour inviter un ami à manger.",
+   "modele": "Hallo Marc, komm am Samstag zum Essen! Wir essen um 19 Uhr. Bis bald, Tiana",
+   "criteres": [
+    "Salutation (Hallo…)",
+    "Invitation (komm…)",
+    "Jour et heure",
+    "Formule de fin (Bis bald)"
+   ]
+  }
+ ],
+ "sprechen": [
+  {
+   "situation": "Premier cours",
+   "question": "Wie heißt du?",
+   "modele": "Ich heiße Tiana."
+  },
+  {
+   "situation": "Se présenter",
+   "question": "Woher kommst du?",
+   "modele": "Ich komme aus Madagaskar."
+  },
+  {
+   "situation": "Parler de son âge",
+   "question": "Wie alt bist du?",
+   "modele": "Ich bin fünfundzwanzig Jahre alt."
+  },
+  {
+   "situation": "Au café",
+   "question": "Was möchten Sie trinken?",
+   "modele": "Ich möchte einen Kaffee, bitte."
+  },
+  {
+   "situation": "Remercier",
+   "question": "Hier ist Ihr Kaffee.",
+   "modele": "Danke schön!"
+  },
+  {
+   "situation": "Saluer poliment",
+   "question": "Guten Tag! Wie geht es Ihnen?",
+   "modele": "Gut, danke. Und Ihnen?"
+  }
+ ]
+}

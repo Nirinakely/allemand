@@ -1,0 +1,112 @@
+[
+ {
+  "question": "Quelle est la capitale de l’Allemagne ?",
+  "choix": [
+   "Berlin",
+   "Munich",
+   "Hambourg"
+  ],
+  "reponse": 0
+ },
+ {
+  "question": "Quelle est la capitale de l’Autriche ?",
+  "choix": [
+   "Vienne",
+   "Salzbourg",
+   "Zurich"
+  ],
+  "reponse": 0
+ },
+ {
+  "question": "Combien de langues nationales la Suisse compte-t-elle ?",
+  "choix": [
+   "2",
+   "4",
+   "6"
+  ],
+  "reponse": 1,
+  "expl": "Allemand, français, italien et romanche."
+ },
+ {
+  "question": "Quel fleuve traverse Cologne ?",
+  "choix": [
+   "le Rhin",
+   "le Danube",
+   "la Seine"
+  ],
+  "reponse": 0
+ },
+ {
+  "question": "Quelle célèbre fête de la bière a lieu à Munich ?",
+  "choix": [
+   "l’Oktoberfest",
+   "le Karneval",
+   "le Weihnachtsmarkt"
+  ],
+  "reponse": 0
+ },
+ {
+  "question": "Quel compositeur est né à Bonn ?",
+  "choix": [
+   "Mozart",
+   "Beethoven",
+   "Bach"
+  ],
+  "reponse": 1
+ },
+ {
+  "question": "En quelle année le Mur de Berlin est-il tombé ?",
+  "choix": [
+   "1961",
+   "1989",
+   "2001"
+  ],
+  "reponse": 1
+ },
+ {
+  "question": "Quelle monnaie utilise l’Allemagne ?",
+  "choix": [
+   "le mark",
+   "l’euro",
+   "le franc"
+  ],
+  "reponse": 1,
+  "expl": "L’euro, en pièces et billets depuis 2002."
+ },
+ {
+  "question": "Combien de Länder (États) compte l’Allemagne ?",
+  "choix": [
+   "10",
+   "16",
+   "20"
+  ],
+  "reponse": 1
+ },
+ {
+  "question": "Comment dit-on « Bon appétit » ?",
+  "choix": [
+   "Guten Appetit",
+   "Gute Nacht",
+   "Auf Wiedersehen"
+  ],
+  "reponse": 0
+ },
+ {
+  "question": "Comment appelle-t-on le marché de Noël ?",
+  "choix": [
+   "Weihnachtsmarkt",
+   "Flohmarkt",
+   "Wochenmarkt"
+  ],
+  "reponse": 0
+ },
+ {
+  "question": "Quel est le plus haut sommet d’Allemagne ?",
+  "choix": [
+   "la Zugspitze",
+   "le Mont Blanc",
+   "le Cervin"
+  ],
+  "reponse": 0
+ }
+]
