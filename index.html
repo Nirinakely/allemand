@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apprendre l’allemand</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #222; background: #f7f7f7; line-height: 1.6; }
+    header { background: #1f3a5f; color: white; text-align: center; padding: 50px 20px; border-bottom: 8px solid #dd0000; }
+    header h1 { margin: 0 0 10px; font-size: 2.2rem; }
+    main { max-width: 700px; margin: 0 auto; padding: 20px; }
+    section { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    h2 { color: #1f3a5f; border-bottom: 3px solid #f0b400; padding-bottom: 6px; }
+    h3 { color: #1f3a5f; margin-bottom: 4px; }
+    a { color: #b30000; font-weight: bold; cursor: pointer; }
+    label { display: block; margin-top: 14px; font-weight: bold; }
+    input, select { width: 100%; padding: 10px; margin-top: 6px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 12px; padding: 10px 20px; font-size: 1rem; background: #f0b400; color: #222; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #d9a200; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .lecon { background: #f3f6fb; border-left: 4px solid #1f3a5f; padding: 10px 14px; margin: 10px 0; border-radius: 6px; }
+    .lecon p { margin: 4px 0 0; }
+    .question { margin: 16px 0; }
+    .choix { display: block; width: 100%; text-align: left; background: #eee; margin-top: 6px; }
+    .juste { background: #9be3a8 !important; }
+    .faux { background: #f4a6a6 !important; }
+    .erreur { color: #b30000; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.95rem; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #1f3a5f; color: white; }
+    .defile { overflow-x: auto; }
+    footer { text-align: center; padding: 20px; color: #666; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Apprendre l’allemand</h1>
+    <p>Des cours en ligne pour tous les niveaux.</p>
+  </header>
+
+  <main>
+    <!-- 1. Inscription -->
+    <section id="inscription">
+      <h2>Créer mon compte</h2>
+      <form id="formulaire">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" required>
+
+        <label for="email">Adresse e-mail</label>
+        <input type="email" id="email" required>
+
+        <label for="niveau">Mon niveau d’allemand</label>
+        <select id="niveau" required>
+          <option value="">-- Choisir --</option>
+          <option value="A1">A1 – Débutant</option>
+          <option value="A2">A2 – Élémentaire</option>
+          <option value="B1">B1 – Intermédiaire</option>
+          <option value="B2">B2 – Intermédiaire avancé</option>
+          <option value="C1">C1 – Avancé</option>
+          <option value="C2">C2 – Maîtrise</option>
+        </select>
+
+        <button type="submit" id="btn-inscription">Commencer</button>
+        <p id="erreur-inscription" class="erreur"></p>
+      </form>
+    </section>
+
+    <!-- 2. Espace élève -->
+    <section id="accueil" hidden>
+      <h2 id="message"></h2>
+      <p id="parcours"></p>
+
+      <h3>Mes leçons</h3>
+      <div id="lecons"></div>
+
+      <h3>Mes exercices</h3>
+      <p id="score"></p>
+      <div id="exercices"></div>
+
+      <button id="quitter" type="button">Changer de compte</button>
+    </section>
+
+    <!-- 3. Connexion admin -->
+    <section id="admin-login" hidden>
+      <h2>Espace admin</h2>
+      <form id="form-admin">
+        <label for="admin-email">E-mail admin</label>
+        <input type="email" id="admin-email" required>
+
+        <label for="mdp">Mot de passe</label>
+        <input type="password" id="mdp" required>
+
+        <button type="submit" id="btn-admin">Entrer</button>
+        <button type="button" id="admin-annuler">Retour</button>
+      </form>
+      <p id="admin-erreur" class="erreur"></p>
+    </section>
+
+    <!-- 4. Tableau admin -->
+    <section id="admin" hidden>
+      <h2>Utilisateurs inscrits</h2>
+      <p id="admin-total"></p>
+      <div class="defile">
+        <table>
+          <thead><tr><th>Nom</th><th>E-mail</th><th>Niveau</th><th>Date</th></tr></thead>
+          <tbody id="admin-lignes"></tbody>
+        </table>
+      </div>
+      <button type="button" id="admin-actualiser">Actualiser</button>
+      <button type="button" id="admin-quitter">Quitter l’espace admin</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Maholy Rakotoson · <a id="lien-admin">Espace admin</a></p>
+  </footer>
+
+  <script>
+    // ---------- 1. CONNEXION À SUPABASE ----------
+    const SUPABASE_URL = "https://cylhjxarkjkefbginsoc.supabase.co";
+    const SUPABASE_CLE = "sb_publishable_7VW95AuOa0dt_XlyflBaNQ_wL1RwE6Y";
+
+    let jetonAdmin = null; // gardé en mémoire seulement, jamais écrit dans le code
+
+    // ---------- 2. LE CONTENU DES COURS ----------
+    const cours = {
+      A1: {
+        lecons: [
+          { titre: "Se saluer", texte: "Hallo = Bonjour · Guten Morgen = Bonjour (le matin) · Tschüss = Au revoir" },
+          { titre: "Se présenter", texte: "Ich heiße Anna = Je m’appelle Anna · Ich komme aus Madagaskar = Je viens de Madagascar" },
+          { titre: "Politesse", texte: "Danke = Merci · Bitte = S’il vous plaît / De rien" }
+        ],
+        exercices: [
+          { question: "Comment dit-on « Merci » ?", choix: ["Bitte", "Danke", "Tschüss"], reponse: 1 },
+          { question: "Que veut dire « Ich heiße Paul » ?", choix: ["J’habite à Paul", "Je m’appelle Paul", "J’aime Paul"], reponse: 1 }
+        ]
+      },
+      A2: {
+        lecons: [
+          { titre: "Le passé composé (Perfekt)", texte: "On utilise haben ou sein + participe : Ich habe gegessen = J’ai mangé · Ich bin gegangen = Je suis allé" },
+          { titre: "Les articles", texte: "der (masculin), die (féminin), das (neutre) : der Tisch, die Lampe, das Buch" }
+        ],
+        exercices: [
+          { question: "Quel article va avec « Buch » (livre) ?", choix: ["der", "die", "das"], reponse: 2 },
+          { question: "« Ich habe gegessen » veut dire :", choix: ["Je mange", "J’ai mangé", "Je mangerai"], reponse: 1 }
+        ]
+      },
+      B1: {
+        lecons: [
+          { titre: "La subordonnée avec « weil »", texte: "Après weil (parce que), le verbe va à la fin : Ich bleibe zu Hause, weil ich krank bin." }
+        ],
+        exercices: [
+          { question: "Choisissez la phrase correcte :", choix: ["Ich lerne, weil ich will Deutsch sprechen.", "Ich lerne, weil ich Deutsch sprechen will.", "Ich lerne, weil will ich Deutsch sprechen."], reponse: 1 }
+        ]
+      },
+      B2: { lecons: [], exercices: [] },
+      C1: { lecons: [], exercices: [] },
+      C2: { lecons: [], exercices: [] }
+    };
+
+    // ---------- 3. RACCOURCIS ----------
+    const $ = function (id) { return document.getElementById(id); };
+    const sections = ["inscription", "accueil", "admin-login", "admin"];
+
+    function montrer(nom) {
+      sections.forEach(function (s) { $(s).hidden = (s !== nom); });
+    }
+
+    // ---------- 4. ESPACE ÉLÈVE ----------
+    function afficherAccueil(u) {
+      $("message").textContent = "Willkommen, " + u.nom + " !";
+      $("parcours").textContent = "Niveau : " + u.niveau + " | E-mail : " + u.email;
+
+      const contenu = cours[u.niveau];
+      const zoneLecons = $("lecons");
+      const zoneExos = $("exercices");
+      zoneLecons.innerHTML = "";
+      zoneExos.innerHTML = "";
+      $("score").textContent = "";
+
+      if (contenu.lecons.length === 0) {
+        zoneLecons.textContent = "Les leçons de ce niveau arrivent bientôt.";
+        zoneExos.textContent = "Les exercices de ce niveau arrivent bientôt.";
+      } else {
+        contenu.lecons.forEach(function (l) {
+          const bloc = document.createElement("div");
+          bloc.className = "lecon";
+          const t = document.createElement("strong");
+          t.textContent = l.titre;
+          const p = document.createElement("p");
+          p.textContent = l.texte;
+          bloc.appendChild(t);
+          bloc.appendChild(p);
+          zoneLecons.appendChild(bloc);
+        });
+
+        let bonnes = 0;
+        const total = contenu.exercices.length;
+
+        contenu.exercices.forEach(function (q) {
+          const bloc = document.createElement("div");
+          bloc.className = "question";
+          const enonce = document.createElement("strong");
+          enonce.textContent = q.question;
+          bloc.appendChild(enonce);
+
+          const boutons = [];
+          q.choix.forEach(function (texte, i) {
+            const b = document.createElement("button");
+            b.className = "choix";
+            b.textContent = texte;
+            b.addEventListener("click", function () {
+              boutons.forEach(function (x) { x.disabled = true; });
+              boutons[q.reponse].classList.add("juste");
+              if (i === q.reponse) { bonnes++; } else { b.classList.add("faux"); }
+              $("score").textContent = "Score : " + bonnes + " / " + total;
+            });
+            boutons.push(b);
+            bloc.appendChild(b);
+          });
+          zoneExos.appendChild(bloc);
+        });
+      }
+      montrer("accueil");
+    }
+
+    // ---------- 5. INSCRIPTION (envoyée à Supabase) ----------
+    $("formulaire").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      $("erreur-inscription").textContent = "";
+      $("btn-inscription").disabled = true;
+
+      const u = {
+        nom: $("nom").value.trim(),
+        email: $("email").value.trim(),
+        niveau: $("niveau").value
+      };
+
+      try {
+        const reponse = await fetch(SUPABASE_URL + "/rest/v1/inscrits", {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_CLE,
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify(u)
+        });
+
+        if (!reponse.ok) { throw new Error(reponse.status + " : " + await reponse.text()); }
+        afficherAccueil(u);
+      } catch (err) {
+        $("erreur-inscription").textContent = "L’inscription a échoué : " + err.message;
+      }
+      $("btn-inscription").disabled = false;
+    });
+
+    $("quitter").addEventListener("click", function () {
+      localStorage.removeItem("utilisateur");
+      $("formulaire").reset();
+      montrer("inscription");
+    });
+
+    // ---------- 6. ESPACE ADMIN ----------
+    $("lien-admin").addEventListener("click", function () {
+      $("admin-erreur").textContent = "";
+      $("mdp").value = "";
+      if (jetonAdmin) { chargerInscrits(); } else { montrer("admin-login"); }
+    });
+
+    function retourEleve() {
+      const s = localStorage.getItem("utilisateur");
+      if (s) { afficherAccueil(JSON.parse(s)); } else { montrer("inscription"); }
+    }
+
+    $("admin-annuler").addEventListener("click", retourEleve);
+
+    $("admin-quitter").addEventListener("click", function () {
+      jetonAdmin = null;
+      retourEleve();
+    });
+
+    $("admin-actualiser").addEventListener("click", chargerInscrits);
+
+    // Connexion de l'admin (e-mail + mot de passe)
+    $("form-admin").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      $("admin-erreur").textContent = "";
+      $("btn-admin").disabled = true;
+
+      try {
+        const reponse = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+          method: "POST",
+          headers: { "apikey": SUPABASE_CLE, "Content-Type": "application/json" },
+          body: JSON.stringify({ email: $("admin-email").value.trim(), password: $("mdp").value })
+        });
+        const donnees = await reponse.json();
+
+        if (!reponse.ok || !donnees.access_token) {
+          throw new Error("refus");
+        }
+        jetonAdmin = donnees.access_token;
+        await chargerInscrits();
+      } catch (err) {
+        $("admin-erreur").textContent = "E-mail ou mot de passe incorrect.";
+      }
+      $("btn-admin").disabled = false;
+      $("mdp").value = "";
+    });
+
+    // Lecture de tous les inscrits (autorisée seulement avec le jeton admin)
+    async function chargerInscrits() {
+      try {
+        const reponse = await fetch(SUPABASE_URL + "/rest/v1/inscrits?select=*&order=created_at.desc", {
+          headers: {
+            "apikey": SUPABASE_CLE,
+            "Authorization": "Bearer " + jetonAdmin
+          }
+        });
+        if (!reponse.ok) { throw new Error("Erreur " + reponse.status); }
+        const liste = await reponse.json();
+
+        $("admin-total").textContent = "Total : " + liste.length + " inscrit(s)";
+        const corps = $("admin-lignes");
+        corps.innerHTML = "";
+        liste.forEach(function (u) {
+          const tr = document.createElement("tr");
+          [u.nom, u.email, u.niveau, new Date(u.created_at).toLocaleDateString("fr-FR")].forEach(function (valeur) {
+            const td = document.createElement("td");
+            td.textContent = valeur;
+            tr.appendChild(td);
+          });
+          corps.appendChild(tr);
+        });
+        montrer("admin");
+      } catch (err) {
+        jetonAdmin = null;
+        $("admin-erreur").textContent = "Impossible de charger la liste. Reconnectez-vous.";
+        montrer("admin-login");
+      }
+    }
+
+    // ---------- 7. AU CHARGEMENT ----------
+    const sauvegarde = localStorage.getItem("utilisateur");
+    if (sauvegarde) { afficherAccueil(JSON.parse(sauvegarde)); }
+  </script>
+</body>
+</html>
